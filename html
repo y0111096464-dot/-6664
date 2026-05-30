@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام البلاغات الطارئة</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-lg bg-gray-800 p-8 rounded-xl shadow-2xl border border-red-500/30">
+        <h2 class="text-2xl font-bold text-red-500 mb-2 flex items-center gap-2">
+            ⚠️ إرسال بلاغ طارئ عاجل
+        </h2>
+        <p class="text-gray-400 text-sm mb-6">سيتم توجيه هذا البلاغ مباشرة إلى نظام العمليات المتاح.</p>
+
+        <form id="emergencyForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-300">الجهة المستهدفة / نوع البلاغ</label>
+                <input type="text" id="target" required placeholder="مثال: العمليات المركزية / الأمن السيبراني" 
+                       class="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:border-red-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-300">تفاصيل الوضع الحالي والجرائم الرقمية المتوفرة</label>
+                <textarea id="details" rows="5" required placeholder="اكتب تفاصيل الحالة بدقة..." 
+                          class="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:border-red-500"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-300">الإحداثيات أو الموقع الحالي (إن وجد)</label>
+                <input type="text" id="location" placeholder="إحداثيات GPS أو العنوان الثابت" 
+                       class="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:border-red-500">
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded transition duration-200 shadow-lg shadow-red-600/20">
+                إرسال البلاغ فوراً
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('emergencyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const target = document.getElementById('target').value;
+            const details = document.getElementById('details').value;
+            const location = document.getElementById('location').value;
+
+            // هنا يتم ربط البيانات بـ API الخاص بالجهة المستلمة أو سيرفر التحقق
+            console.log("تم تجهيز البيانات للإرسال:", { target, details, location });
+            
+            alert("تم تسجيل البيانات محلياً. يرجى ربط الواجهة بـ API الإرسال النشط للجهة الحكومية المعنية.");
+        });
+    </script>
+</body>
+</html>
